@@ -1,0 +1,6 @@
+{
+  // Static site: `npm run build` writes dist/, Cloudflare serves it as-is.
+  "name": "osg-portfolio",
+  "compatibility_date": "2026-12-14",
+  "assets": { "directory": "./dist" }
+}
