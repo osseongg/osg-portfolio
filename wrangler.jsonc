@@ -1,6 +1,6 @@
 {
-  // Static site: `npm run build` writes dist/, Cloudflare serves it as-is.
-  "name": "osg-portfolio",
+  // Cloudflare Pages project, deployed from GitHub on every push to main.
+  "name": "osseongg",
   "compatibility_date": "2026-12-14",
-  "assets": { "directory": "./dist" }
+  "pages_build_output_dir": "./dist"
 }
