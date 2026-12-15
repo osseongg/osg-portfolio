@@ -1,29 +1,61 @@
 ---
 import Navbar from "./Navbar.astro";
+import SocialLinks from "../SocialLinks.astro";
 ---
 
 <header>
-  <a id="name" href="/">
-    <img id="logo" style="width: 1.5em" src="logo.png" alt="" />
-    osgalvan
-  </a>
+  <a id="name" href="#top">Oscar Galvan</a>
   <Navbar />
+  <div class="socials-slot"><SocialLinks /></div>
 </header>
 <style>
   header {
-    display: flex;
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 10;
+    pointer-events: none; /* let the wheel scroll the page underneath */
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; /* name | nav | socials, so the nav is truly centered */
+    grid-template-areas: "name nav socials";
     align-items: center;
-    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+  }
+  header > :global(*) {
+    pointer-events: auto;
+  }
+  #name {
+    grid-area: name;
+    justify-self: start;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+  header > :global(nav) {
+    grid-area: nav;
+  }
+  .socials-slot {
+    grid-area: socials;
+    justify-self: end;
   }
 
-  #name {
-    display: flex;
-    align-items: center;
-    margin-right: 1em;
-    font-size: 2em;
-    font-weight: 500;
-  }
-  #name img {
-    margin-right: 0.2em;
+  /* Phones: name + icons on the first row, full-width nav below. Keep --header-h in global.css in sync. */
+  @media (max-width: 800px) {
+    header {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "name socials"
+        "nav nav";
+      gap: 0.5rem 0.75rem;
+      padding: 0.75rem 1rem;
+    }
+    header > :global(nav) {
+      justify-self: center;
+      max-width: 100%;
+    }
+    #name {
+      font-size: 1.25rem;
+    }
   }
 </style>

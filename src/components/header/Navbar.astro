@@ -1,59 +1,58 @@
 ---
-import SocialLinks from "./SocialLinks.astro";
+import { getLang, ui } from "../../i18n";
 
-const navItems: { label: string; href: string }[] = [
-  { label: "Home", href: "#top" },
-  { label: "Skills", href: "#Skills" },
-  { label: "Work", href: "#Work" },
-  { label: "About", href: "#Wbout" },
-  { label: "Contact", href: "#Contact" },
+const t = ui[getLang(Astro.currentLocale)];
+const navItems = [
+  { label: t.nav.work, href: "#work" },
+  { label: t.nav.services, href: "#services" },
+  { label: t.nav.about, href: "#about" },
+  { label: t.nav.contact, href: "#contact" },
 ];
 ---
 
-<nav>
+<nav class="glass" aria-label="Main">
   <ul>
     {
       navItems.map(({ label, href }) => (
         <li>
-          <a class="nav-item" href={href}>
-            {label}
-          </a>
+          <a href={href}>{label}</a>
         </li>
       ))
     }
+    <li>
+      <a class="lang" href={t.switchTo.href} hreflang={t.switchTo.href === "/" ? "es" : "en"} aria-label={t.switchTo.name}>
+        {t.switchTo.label}
+      </a>
+    </li>
   </ul>
-  <SocialLinks />
 </nav>
 <style>
-  * {
-    padding: 0;
-    margin: 0;
-    text-decoration: none;
-    list-style: none;
-    box-sizing: border-box;
+  nav {
+    padding: 0.3rem;
+    border-radius: 999px;
+    overflow-x: auto; /* shortcut: scrolls instead of wrapping on very narrow screens (<340px) */
+    scrollbar-width: none;
   }
   ul {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.8em;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
-
-  nav {
-    display: inline-block;
-    padding: 1em;
-    border-radius: 2.5em;
-    background-color: var(--gray-bg);
-    box-shadow: var(--shadow-1);
+  a {
+    display: block;
+    padding: 0.5rem clamp(0.3rem, 2vw, 1rem);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: clamp(0.68rem, 3.3vw, 0.95rem); /* shrinks so all 5 links fit on a 360px phone */
+    white-space: nowrap;
+    transition: background 0.2s ease;
   }
-
-  .nav-item {
-    font-size: var(--text-md);
-    font-weight: 800;
-    border-radius: 2em;
-    padding: 0.5em 0.8em;
+  a:hover {
+    background: rgba(255, 255, 255, 0.14);
   }
-  .nav-item:hover {
-    font-weight: 800;
-    background-color: var(--accent-overlay);
+  .lang {
+    border: 1px solid var(--glass-border);
   }
 </style>

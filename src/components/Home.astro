@@ -1,0 +1,172 @@
+---
+import { getLang, ui } from "../i18n";
+import { Image } from "astro:assets";
+import SocialLinks from "./SocialLinks.astro";
+import tecitoHome from "../assets/tecito/home.png";
+import tecitoWorkshop from "../assets/tecito/workshop.png";
+
+const t = ui[getLang(Astro.currentLocale)];
+
+// TODO: replace the placeholder email and About text with the real thing.
+const email = "you@example.com";
+
+// No invented results or metrics: only what the project actually does.
+const projects = [
+  {
+    title: "Tecito Conmigo",
+    text: t.work.tecito,
+    url: "https://tecitoconmigo.com",
+    shots: [tecitoHome, tecitoWorkshop],
+    stack: ["Next.js", "Hono", "PostgreSQL", "Node.js", "TypeScript"],
+  },
+];
+
+const skills = ["Astro", "React", "TypeScript", "Node", "Tailwind", "Figma"];
+---
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">{t.hero.eyebrow}</p>
+    <h1>{t.hero.title}</h1>
+    <p class="lead">{t.hero.lead}</p>
+    <p>
+      <a class="btn" href="#contact">{t.hero.cta}</a>
+      <a class="btn ghost" href="#work">{t.hero.ctaWork}</a>
+    </p>
+  </section>
+
+  <section id="work">
+    <p class="eyebrow">{t.work.eyebrow}</p>
+    <h2>{t.work.title}</h2>
+    <div class="grid">
+      {
+        projects.map((p) => (
+          <article class="glass card project">
+            <div>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+              {p.stack.map((s) => <span class="tag">{s}</span>)}
+              <p>
+                <a class="btn ghost visit" href={p.url} target="_blank" rel="noopener noreferrer">
+                  {t.work.visit} ↗
+                </a>
+              </p>
+            </div>
+            <div class="shots">
+              {p.shots.map((img, i) => <Image src={img} alt={t.work.shots[i]} width={1200} loading="lazy" />)}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="services">
+    <p class="eyebrow">{t.services.eyebrow}</p>
+    <h2>{t.services.title}</h2>
+    <div class="grid">
+      {
+        t.services.items.map((s) => (
+          <article class="glass card">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="about" class="bento">
+    <div class="glass card about">
+      <p class="eyebrow">{t.about.eyebrow}</p>
+      <h2>{t.about.title}</h2>
+      <p>{t.about.text}</p>
+    </div>
+    <div class="glass card skills">
+      <h3>{t.about.toolbox}</h3>
+      {skills.map((s) => <span class="tag">{s}</span>)}
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="eyebrow">{t.contact.eyebrow}</p>
+    <h2>{t.contact.title}</h2>
+    <p>{t.contact.text}</p>
+    <a class="btn" href={`mailto:${email}`}>{email}</a>
+    <div class="contact-socials"><SocialLinks /></div>
+  </section>
+</main>
+<footer>© {new Date().getFullYear()} Oscar Galvan</footer>
+
+<style>
+  .hero {
+    min-height: min(80vh, 40rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .lead {
+    max-width: 38rem;
+    font-size: 1.25rem;
+    color: var(--text);
+  }
+  .contact-socials {
+    margin-top: 1.5rem;
+  }
+  @media (max-width: 760px) {
+    .hero {
+      min-height: auto;
+      padding-bottom: 2rem;
+    }
+  }
+  .project {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .shots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 700px) {
+    .shots {
+      grid-template-columns: 1fr;
+    }
+  }
+  .shots :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 1rem;
+    border: 1px solid var(--glass-border);
+  }
+  .visit {
+    margin-top: 1rem;
+    padding: 0.6rem 1.2rem;
+  }
+  .hero .btn {
+    margin: 0.5rem 0.75rem 0 0;
+  }
+  .bento {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: 2fr 1fr;
+  }
+  @media (max-width: 700px) {
+    .bento {
+      grid-template-columns: 1fr;
+    }
+  }
+  .about:hover,
+  .skills:hover {
+    transform: none;
+  }
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

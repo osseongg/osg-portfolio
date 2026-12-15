@@ -1,45 +1,80 @@
 ---
 import Header from "../components/header/Header.astro";
+import { getLang, ui } from "../i18n";
 import "../styles/global.css";
+
+const lang = getLang(Astro.currentLocale);
+const t = ui[lang];
 ---
 
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang={lang === "es" ? "es-MX" : "en"}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={t.description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{t.title}</title>
+  </head>
+  <body>
+    <div id="aurora" aria-hidden="true"></div>
+    <Header />
+    <div id="scroller"><slot /></div>
     <script
-      defer
+      is:inline
       src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"
     ></script>
     <script
-      defer
-      src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.fog.min.js"
+      is:inline
+      src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js"
     ></script>
-    <script type="module">
-      const vantaObj = {
-        el: "html",
-        mouseControls: true,
-        touchControls: true,
-        gyroControls: false,
-        minHeight: 1000.0,
-        minWidth: 200.0,
-        highlightColor: 0x3091f2,
-        midtoneColor: 0xf5932e,
-        lowlightColor: 0xabd942,
-        baseColor: 0x0,
-        blurFactor: 0.9,
-        speed: 1.9,
-        zoom: 0.5,
-      };
-
-      VANTA.FOG(vantaObj);
+    <script is:inline>
+      // shortcut: no fallback if the CDN is down, page just stays black; self-host if that matters
+      if (window.VANTA && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        VANTA.FOG({
+          el: "#aurora",
+          mouseControls: true,
+          touchControls: true,
+          gyroControls: false,
+          highlightColor: 0x3091f2,
+          midtoneColor: 0xf5932e,
+          lowlightColor: 0xabd942,
+          baseColor: 0x000000,
+          blurFactor: 0.9,
+          speed: 1.9,
+          zoom: 0.5,
+        });
+      }
     </script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Oscar Galvan</title>
-  </head>
-  <body>
-    <Header />
-    <slot />
   </body>
 </html>
+
+<style is:global>
+  /* The page scrolls inside this fixed box so the mask stays on screen: text fades out under the header. */
+  #scroller {
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    padding-top: var(--header-h); /* start below the header; text only fades once scrolled up */
+    scroll-behavior: smooth;
+    -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--header-h) - 1.5rem), #000 calc(var(--header-h) + 1.5rem));
+    mask-image: linear-gradient(to bottom, transparent calc(var(--header-h) - 1.5rem), #000 calc(var(--header-h) + 1.5rem));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #scroller {
+      scroll-behavior: auto;
+    }
+  }
+  #aurora {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #000;
+  }
+</style>
